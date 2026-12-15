@@ -10,7 +10,7 @@ export default async function({login, q, imports, data, graphql, queries, accoun
     let {setup, ratio, legal} = imports.metadata.plugins.licenses.inputs({data, account, q})
 
     //Initialization
-    const {user: {repository}} = await graphql(queries.licenses.repository({owner: data.repo.owner.login, name: data.repo.name, account}))
+    const {[account]: {repository}} = await graphql(queries.licenses.repository({owner: data.repo.owner.login, name: data.repo.name, account}))
     const result = {ratio, legal, default: repository.licenseInfo, licensed: {available: false}, text: {}, list: [], used: {}, dependencies: [], known: 0, unknown: 0}
     const {used, text} = result
 

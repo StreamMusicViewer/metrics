@@ -141,8 +141,8 @@ export default async function({login, graphql, rest, data, q, queries, imports, 
           data.user.isHireable = hireable
         }
       }
-      //Query repositories from GitHub API
-      for (const type of ({user: ["repositories", "repositoriesContributedTo"], organization: ["repositories"]}[account] ?? [])) {
+      //Query repositories from GitHub API (skip org/user-wide pagination when targeting a single repository)
+      for (const type of (q.repo ? [] : ({user: ["repositories", "repositoriesContributedTo"], organization: ["repositories"]}[account] ?? []))) {
         //Iterate through repositories
         let cursor = null
         let pushed = 0
