@@ -1575,6 +1575,19 @@ runs:
             echo "Using an unreleased version ($METRICS_VERSION)"
             METRICS_IMAGE=metrics:$METRICS_VERSION
           fi
+        # StreamMusicViewer fork
+        elif [[ "${METRICS_SOURCE,,}" == "streammusicviewer" ]]; then
+          if [[ ! $METRICS_USE_PREBUILT_IMAGE =~ ^([Ff]alse|[Oo]ff|[Nn]o|0)$ ]]; then
+            METRICS_IMAGE=ghcr.io/streammusicviewer/metrics:latest
+            echo "Using pre-built StreamMusicViewer fork image, will pull docker image from GitHub registry"
+            if ! docker image pull "$METRICS_IMAGE"; then
+              echo "Failed to fetch docker image from GitHub registry, will rebuild it locally"
+              METRICS_IMAGE=metrics:forked-$METRICS_VERSION
+            fi
+          else
+            echo "Using a forked version (local build requested)"
+            METRICS_IMAGE=metrics:forked-$METRICS_VERSION
+          fi
         # Forked action
         else
           echo "Using a forked version"
